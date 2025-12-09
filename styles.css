@@ -1,0 +1,404 @@
+/* 1. Global reset + base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-gradient: linear-gradient(135deg, #0f172a, #1e293b, #4f46e5);
+  --glass-bg: rgba(255, 255, 255, 0.12);
+  --glass-border: rgba(255, 255, 255, 0.35);
+  --glass-shadow: 0 18px 45px rgba(15, 23, 42, 0.75);
+  --accent: #4f46e5;
+  --accent-soft: rgba(79, 70, 229, 0.18);
+  --danger: #f97373;
+  --text-main: #e5e7eb;
+  --text-muted: #9ca3af;
+  --radius-lg: 24px;
+  --radius-md: 12px;
+  --radius-pill: 999px;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  color: var(--text-main);
+  background: var(--bg-gradient);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+/* 2. Background + shell */
+.app-bg {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+}
+
+.app-bg::before,
+.app-bg::after {
+  content: "";
+  position: absolute;
+  inset: -80px;
+  background:
+    radial-gradient(circle at 10% 0, rgba(56, 189, 248, 0.18), transparent 60%),
+    radial-gradient(circle at 90% 100%, rgba(244, 114, 182, 0.16), transparent 55%);
+  opacity: 0.7;
+  z-index: -2;
+}
+
+/* subtle noise overlay */
+.app-bg::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='noStitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.18'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
+}
+
+.app-shell {
+  backdrop-filter: blur(24px) saturate(130%);
+  border-radius: 32px;
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  background: linear-gradient(
+      135deg,
+      rgba(15, 23, 42, 0.80),
+      rgba(15, 23, 42, 0.92)
+    );
+  box-shadow: var(--glass-shadow);
+  padding: 24px 28px 26px;
+}
+
+/* 3. Header */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.app-header h1 {
+  font-size: 1.6rem;
+  letter-spacing: 0.04em;
+}
+
+.app-header p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.group-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.6);
+}
+
+.badge-label {
+  text-transform: uppercase;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+}
+
+/* 4. Layout */
+.app-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr);
+  gap: 18px;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* 5. Cards - glassmorphism */
+.card.glass {
+  background: var(--glass-bg);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.88), var(--glass-shadow);
+  padding: 18px 18px 16px;
+  backdrop-filter: blur(22px) saturate(180%);
+}
+
+.card h2 {
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+}
+
+/* 6. Forms */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.form-control {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 10px;
+}
+
+label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+input,
+select {
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(148, 163, 184, 0.6);
+  background: rgba(15, 23, 42, 0.8);
+  color: var(--text-main);
+  font-size: 0.9rem;
+  outline: none;
+}
+
+input::placeholder {
+  color: rgba(148, 163, 184, 0.7);
+}
+
+input:focus,
+select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px rgba(79, 70, 229, 0.5);
+}
+
+/* 7. Buttons */
+.btn {
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 8px 14px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: transform 0.08s ease, box-shadow 0.08s ease,
+    background 0.12s ease, border-color 0.12s ease;
+}
+
+.btn.primary {
+  background: linear-gradient(135deg, #4f46e5, #6366f1);
+  color: #f9fafb;
+  box-shadow: 0 12px 24px rgba(79, 70, 229, 0.5);
+}
+
+.btn.primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 18px 32px rgba(79, 70, 229, 0.55);
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid rgba(148, 163, 184, 0.6);
+}
+
+.btn.ghost:hover {
+  border-color: rgba(248, 250, 252, 0.85);
+  color: #e5e7eb;
+}
+
+.btn.small {
+  padding: 5px 10px;
+  font-size: 0.8rem;
+}
+
+.btn.full-width {
+  width: 100%;
+}
+
+/* 8. Chips */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.chip {
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.7);
+  color: var(--text-main);
+}
+
+.chip-subtle {
+  background: rgba(15, 23, 42, 0.7);
+  color: var(--text-muted);
+}
+
+.chips-selectable label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(148, 163, 184, 0.6);
+  font-size: 0.8rem;
+  cursor: pointer;
+  background: rgba(15, 23, 42, 0.8);
+}
+
+.chips-selectable input[type="checkbox"] {
+  accent-color: var(--accent);
+}
+
+/* 9. Summary grid */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.summary-card {
+  background: radial-gradient(circle at 10% 0, var(--accent-soft), transparent),
+    radial-gradient(circle at 90% 100%, rgba(248, 250, 252, 0.05), transparent);
+  border-radius: 18px;
+  padding: 10px 12px;
+  border: 1px solid rgba(148, 163, 184, 0.6);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.summary-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.summary-name {
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.summary-badge {
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(15, 23, 42, 0.8);
+  color: var(--text-muted);
+}
+
+.summary-amount {
+  font-size: 1rem;
+  margin-top: 2px;
+}
+
+.summary-amount.positive {
+  color: #4ade80;
+}
+
+.summary-amount.negative {
+  color: #f97373;
+}
+
+.summary-caption {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* 10. Expense list */
+.expenses-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.expense-list {
+  list-style: none;
+  max-height: 220px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.expense-item {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr auto;
+  gap: 8px;
+  align-items: center;
+  padding: 7px 8px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.55);
+  font-size: 0.8rem;
+}
+
+.expense-item + .expense-item {
+  margin-top: 6px;
+}
+
+.expense-main {
+  display: flex;
+  flex-direction: column;
+}
+
+.expense-desc {
+  font-weight: 500;
+}
+
+.expense-meta {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+.expense-amount {
+  justify-self: flex-end;
+  font-weight: 600;
+}
+
+.expense-people {
+  text-align: right;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+/* 11. Misc */
+.hint {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+/* 12. Responsive */
+@media (max-width: 900px) {
+  body {
+    padding: 16px;
+  }
+
+  .app-shell {
+    padding: 18px 16px 18px;
+  }
+
+  .app-main {
+    grid-template-columns: 1fr;
+  }
+}
